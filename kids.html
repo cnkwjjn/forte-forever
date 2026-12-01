@@ -419,7 +419,7 @@ h1,h2,h3,h4,p{margin:0}
     <section class="intro" aria-label="Demo guide">
       <div class="eyebrow">GROW WITH FORTE</div>
       <h1>Little payments.<br><span>A friend to grow with.</span></h1>
-      <p class="intro-copy">A simple Forte app for children, linked to a parent’s account. Kids pay by QR or for payments their parents allow. Every payment earns coins for Barys, a snow leopard cub who needs food, fun and a little style.</p>
+      <p class="intro-copy">A simple Forte app for kids, linked to a parent’s account. Every payment earns coins for Barys, a snow leopard cub to feed, play with and dress up.</p>
       <div class="scenes">
         <button class="scene on" data-go="pet"><span class="n">01</span><span><b>Meet Barys</b><small>Tap him. He is happy to see you.</small></span><span class="arr">↗</span></button>
         <button class="scene" data-go="pay"><span class="n">02</span><span><b>Pay and earn coins</b><small>QR and parent-approved payments only.</small></span><span class="arr">↗</span></button>
@@ -427,7 +427,7 @@ h1,h2,h3,h4,p{margin:0}
         <button class="scene" data-go="parent"><span class="n">04</span><span><b>Parents stay in control</b><small>Limits, permissions and requests.</small></span><span class="arr">↗</span></button>
       </div>
       <div class="try">
-        <p><b>Take it for a spin</b>Pay by QR, collect coins, then spend them on Barys. Switch to the parent’s app to approve a request.</p>
+        <p><b>Take it for a spin</b>Pay, earn coins, spend them on Barys. Then approve a request in the parent’s app.</p>
         <div class="try-row"><button class="go" data-action="scan">Make a QR payment</button><button class="ghost" data-action="reset-ask">Reset demo</button></div>
       </div>
     </section>
@@ -507,7 +507,7 @@ h1,h2,h3,h4,p{margin:0}
               <section class="kv" id="kv-pay" hidden>
                 <div class="pad">
                   <h2 class="h2">Pay</h2>
-                  <p class="sub">Pay by QR, or for the things Mom allowed. Every payment feeds Barys’s coin jar.</p>
+                  <p class="sub">QR or Mom-approved payments. +10 coins each time.</p>
                   <div class="money"><small>MY POCKET MONEY</small><div class="big" id="k-bal">0 ₸</div><div class="lim"><span id="lim-t">Spent today</span><span id="lim-r"></span></div><div class="lim-bar"><i id="lim-bar"></i></div></div>
                   <div id="scan-slot"></div>
                   <div class="sec"><h3>Allowed by Mom</h3><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Set in Mom’s app</span></div>
@@ -520,12 +520,12 @@ h1,h2,h3,h4,p{margin:0}
               <section class="kv" id="kv-wallet" hidden>
                 <div class="pad">
                   <h2 class="h2">My wallet</h2>
-                  <p class="sub">Money from Mom, coins from every payment.</p>
+                  <p class="sub">Pocket money and coins.</p>
                   <div class="money" style="background:linear-gradient(140deg,#5fc8f5,#3a9fe0 60%,#3478d4)"><small>MY POCKET MONEY</small><div class="big" id="w-bal">0 ₸</div><div class="lim"><span>Coins earned so far</span><span id="w-coins"></span></div></div>
                   <button class="ask-money" data-action="ask-money"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5l16-7.5-6 16-2.6-6z"/><path d="M11.4 14L20 4"/></svg>Ask Mom for pocket money</button>
                   <div class="sec"><h3>My payments</h3><span id="h-count"></span></div>
                   <div class="hist" id="hist"></div>
-                  <p class="note">Demo concept. Payments, money and coins are simulated.</p>
+                  <p class="note">Demo. Everything is simulated.</p>
                 </div>
               </section>
             </div>
@@ -683,7 +683,7 @@ function renderKid(){
   $('#lim-bar').style.width=Math.min(100,S.spent/S.perms.limit*100)+'%';
   $('#scan-slot').innerHTML=S.perms.qr?`<button class="scanbtn" data-action="scan"><span class="si">${ic('qr')}</span><span><b>Scan a QR to pay</b><small>Shops, canteen, kiosks</small></span><span class="rw">${COIN}+10</span></button>`:`<div class="paused">${ic('lock')}<span><b style="color:var(--ink)">QR payments are paused.</b><br>Mom turned them off for now.</span></div>`;
   const pend=k=>S.requests.some(r=>r.type==='perm'&&r.k===k);
-  $('#allowed').innerHTML=DELEG.filter(d=>S.perms[d.k]).map(d=>`<div class="row"><span class="ri ${d.tone}">${ic(d.icon)}</span><span class="rt"><b>${d.title}</b><small>${d.sub} · +10 coins</small></span><button class="rb" data-action="deleg" data-k="${d.k}">Pay</button></div>`).join('')||`<div class="empty">Nothing here yet. Ask Mom to allow a payment.</div>`;
+  $('#allowed').innerHTML=DELEG.filter(d=>S.perms[d.k]).map(d=>`<div class="row"><span class="ri ${d.tone}">${ic(d.icon)}</span><span class="rt"><b>${d.title}</b><small>${d.sub} · +10 coins</small></span><button class="rb" data-action="deleg" data-k="${d.k}">Pay</button></div>`).join('')||`<div class="empty">Nothing yet. Ask Mom.</div>`;
   const lockd=DELEG.filter(d=>!S.perms[d.k]);
   $('#locked').innerHTML=lockd.map(d=>`<div class="row locked"><span class="ri">${ic('lock')}</span><span class="rt"><b>${d.title}</b><small>${pend(d.k)?'Waiting for Mom':'Mom decides'}</small></span>${pend(d.k)?`<span class="rb wait">Asked</span>`:`<button class="rb soft" data-action="ask-perm" data-k="${d.k}">Ask Mom</button>`}</div>`).join('')||`<div class="empty">Mom allowed everything on the list.</div>`;
   // wallet
@@ -706,7 +706,7 @@ function renderParent(){
   $('#bell').classList.toggle('has',reqs.length>0);
   const reqHtml=reqs.length?reqs.map((r,i)=>{
     let t,sub,ok,iconN,tone;
-    if(r.type==='perm'){const d=DELEG.find(x=>x.k===r.k);t=`Aru asks to allow <span style="color:var(--magenta)">${d.title}</span>`;sub='Aru will be able to pay for this herself';ok='Allow';iconN=d.icon;tone=d.tone;}
+    if(r.type==='perm'){const d=DELEG.find(x=>x.k===r.k);t=`Aru asks to allow <span style="color:var(--magenta)">${d.title}</span>`;sub='Aru could pay for this herself';ok='Allow';iconN=d.icon;tone=d.tone;}
     else if(r.type==='money'){t=`Aru asks for ${tg(r.amt)} pocket money`;sub='From your Forte account';ok='Send '+tg(r.amt);iconN='send';tone='tone-c';}
     else{t=`Aru wants to pay ${tg(r.amt)} at ${r.name}`;sub=`Over today’s limit of ${tg(S.perms.limit)}`;ok='Allow this payment';iconN='alert';tone='tone-a';}
     return `<div class="req"><div class="req-top"><span class="ri ${tone}">${ic(iconN)}</span><span><b>${t}</b><small>${sub} · just now</small></span></div><div class="req-btns"><button class="no" data-action="req-no" data-i="${i}">Decline</button><button class="ok" data-action="req-ok" data-i="${i}">${ok}</button></div></div>`;}).join(''):`<div class="empty">No requests from Aru right now.</div>`;
@@ -728,7 +728,7 @@ function renderParent(){
   <div class="card">${DELEG.map(d=>`<div class="ctl"><span class="ri ${d.tone}">${ic(d.icon)}</span><span class="rt"><b>${d.title}</b><small>${d.sub}</small></span><button class="sw" role="switch" aria-checked="${!!S.perms[d.k]}" aria-label="${d.title}" data-action="perm" data-k="${d.k}"></button></div>`).join('')}</div>
   <div class="sec"><h3>Aru’s activity</h3><span>Every payment, live</span></div>
   <div class="hist">${S.hist.slice(0,5).map(h=>`<div class="row"><span class="ri ${h.tone}">${ic(h.icon)}</span><span class="rt"><b>${h.t}</b><small>${h.d}</small></span><span class="amt"><b>−${tg(h.a)}</b></span></div>`).join('')}</div>
-  <p class="note">Your account: ${tg(S.parentBal)}<br>Demo concept. Money and payments are simulated.</p>`;
+  <p class="note">Your account: ${tg(S.parentBal)}<br>Demo. Everything is simulated.</p>`;
 }
 function setMode(m){
   mode=m;closeSheet();endGame(true);$('.scanner')&&$('.scanner').remove();
@@ -759,9 +759,9 @@ function confirmPay(p){
   pending=p;const over=S.spent+p.amt>S.perms.limit,noMoney=p.amt>S.balance;
   const chips=p.amts&&p.amts.length>1?`<div class="chips">${p.amts.map(a=>`<button class="${a===p.amt?'on':''}" data-action="amt" data-a="${a}">${tg(a)}</button>`).join('')}</div>`:'';
   let body;
-  if(noMoney){body=`<div class="warn">${ic('alert')}<span>Not enough pocket money for this. Ask Mom for a top-up.</span></div><button class="btn" data-action="ask-money">${ic('send')}Ask Mom for pocket money</button><button class="btn soft" data-action="close">Not now</button>`;}
-  else if(over){body=`<div class="warn">${ic('alert')}<span>This is more than your daily limit. You have ${tg(Math.max(0,S.perms.limit-S.spent))} left today. Mom can allow it once.</span></div><button class="btn" data-action="ask-over">${ic('send')}Ask Mom to allow it</button><button class="btn soft" data-action="close">Not now</button>`;}
-  else{body=`<div class="reward-line">${COIN}<span><b>+10 coins for Barys${S.paidToday?'':' +5 daily bonus'}</b>Spend them on food, games and clothes.</span></div><div class="from"><span>From</span><b>My pocket money · ${tg(S.balance)}</b></div><button class="btn" data-action="pay-confirm">Pay ${tg(p.amt)}</button>`;}
+  if(noMoney){body=`<div class="warn">${ic('alert')}<span>Not enough pocket money.</span></div><button class="btn" data-action="ask-money">${ic('send')}Ask Mom for pocket money</button><button class="btn soft" data-action="close">Not now</button>`;}
+  else if(over){body=`<div class="warn">${ic('alert')}<span>Over your daily limit (${tg(Math.max(0,S.perms.limit-S.spent))} left today). Mom can allow it once.</span></div><button class="btn" data-action="ask-over">${ic('send')}Ask Mom to allow it</button><button class="btn soft" data-action="close">Not now</button>`;}
+  else{body=`<div class="reward-line">${COIN}<span><b>+10 coins for Barys${S.paidToday?'':' +5 daily bonus'}</b>For food, games and clothes.</span></div><div class="from"><span>From</span><b>My pocket money · ${tg(S.balance)}</b></div><button class="btn" data-action="pay-confirm">Pay ${tg(p.amt)}</button>`;}
   openSheet(head(p.kind==='qr'?'Pay by QR':p.name,p.kind==='qr'?'Check the shop and the amount.':'Allowed by Mom')+`<div class="merchant"><span class="ri ${p.tone}">${ic(p.icon)}</span><span><b>${p.name}</b><small>${p.sub}</small></span></div><div class="amount">${tg(p.amt)}</div>${chips||'<div class="amount-sub">'+(p.kind==='qr'?'Amount set by the shop':'')+'</div>'}${body}`);
 }
 function doPay(){
@@ -782,18 +782,18 @@ function addXP(n){const before=S.level;S.xp+=n;S.level=levelFromXP();return S.le
 
 /* ---------- spending: care ---------- */
 function feedSheet(){
-  openSheet(head('Feed Barys','Food: '+Math.round(S.food)+' of 100. You have '+S.coins+' coins.')+`<div class="grid">${FOOD.map(f=>`<button class="item ${S.coins<f.cost?'cant':''}" data-action="eat" data-id="${f.id}"><span class="pic">${pictures[f.pic]}</span><b>${f.name}</b>${costTag(f.cost)}<span class="eff">+${f.food} food${f.fun?' · +'+f.fun+' fun':''}</span></button>`).join('')}</div><p class="hint">Need more coins? <b>Pay with Forte</b>: 10 coins every time.</p>`);
+  openSheet(head('Feed Barys','Food: '+Math.round(S.food)+' of 100. You have '+S.coins+' coins.')+`<div class="grid">${FOOD.map(f=>`<button class="item ${S.coins<f.cost?'cant':''}" data-action="eat" data-id="${f.id}"><span class="pic">${pictures[f.pic]}</span><b>${f.name}</b>${costTag(f.cost)}<span class="eff">+${f.food} food${f.fun?' · +'+f.fun+' fun':''}</span></button>`).join('')}</div><p class="hint">More coins? <b>Pay with Forte</b>: +10 each time.</p>`);
 }
 function playSheet(){
-  openSheet(head('Play with Barys','Fun: '+Math.round(S.fun)+' of 100. You have '+S.coins+' coins.')+`<div class="grid">${TOYS.map(t=>`<button class="item ${S.coins<t.cost?'cant':''}" data-action="toy" data-id="${t.id}"><span class="pic">${pictures[t.pic]}</span><b>${t.name}</b>${costTag(t.cost)}<span class="eff">${t.eff}</span></button>`).join('')}</div><p class="hint">Need more coins? <b>Pay with Forte</b>: 10 coins every time.</p>`);
+  openSheet(head('Play with Barys','Fun: '+Math.round(S.fun)+' of 100. You have '+S.coins+' coins.')+`<div class="grid">${TOYS.map(t=>`<button class="item ${S.coins<t.cost?'cant':''}" data-action="toy" data-id="${t.id}"><span class="pic">${pictures[t.pic]}</span><b>${t.name}</b>${costTag(t.cost)}<span class="eff">${t.eff}</span></button>`).join('')}</div><p class="hint">More coins? <b>Pay with Forte</b>: +10 each time.</p>`);
 }
 let dressTab='clothes';
 function dressSheet(){
   const items=dressTab==='clothes'?WARD.map(w=>{const own=S.owned[w.id],wearing=S.wear[w.slot]===w.id;return `<button class="item ${wearing?'wear':''} ${!own&&S.coins<w.cost?'cant':''}" data-action="wear" data-id="${w.id}">${wearing?'<span class="tag">ON</span>':own?'<span class="tag own">OWNED</span>':''}<span class="pic">${accPic(w.id)}</span><b>${w.name}</b>${own?`<span class="eff">${wearing?'Tap to take off':'Tap to wear'}</span>`:costTag(w.cost)}</button>`;}).join('')
   :WALLS.map(w=>{const own=S.owned[w.id],on=S.wall===w.id;return `<button class="item ${on?'wear':''} ${!own&&S.coins<w.cost?'cant':''}" data-action="wall" data-id="${w.id}">${on?'<span class="tag">ON</span>':own?'<span class="tag own">OWNED</span>':''}<span class="pic"><span style="width:52px;height:44px;border-radius:12px;display:block;background:${w.wall};box-shadow:inset 0 -12px 0 ${w.floor}"></span></span><b>${w.name}</b>${own?`<span class="eff">${on?'Your room':'Tap to use'}</span>`:costTag(w.cost)}</button>`;}).join('');
-  openSheet(head('Dress up','Make Barys yours. You have '+S.coins+' coins.')+`<div class="tabs"><button class="${dressTab==='clothes'?'on':''}" data-action="dtab" data-t="clothes">Clothes</button><button class="${dressTab==='room'?'on':''}" data-action="dtab" data-t="room">Room</button></div><div class="grid">${items}</div><p class="hint">Need more coins? <b>Pay with Forte</b>: 10 coins every time.</p>`);
+  openSheet(head('Dress up','Make Barys yours. You have '+S.coins+' coins.')+`<div class="tabs"><button class="${dressTab==='clothes'?'on':''}" data-action="dtab" data-t="clothes">Clothes</button><button class="${dressTab==='room'?'on':''}" data-action="dtab" data-t="room">Room</button></div><div class="grid">${items}</div><p class="hint">More coins? <b>Pay with Forte</b>: +10 each time.</p>`);
 }
-function notEnough(cost){closeSheet();toast(`You need ${cost-S.coins} more coins. Pay with Forte to earn them!`,'coin');say('Let’s earn some coins together!');}
+function notEnough(cost){closeSheet();toast(`${cost-S.coins} more coins needed. Pay with Forte!`,'coin');say('Let’s earn some coins together!');}
 function eat(id){
   const f=FOOD.find(x=>x.id===id);if(!f)return;if(S.coins<f.cost)return notEnough(f.cost);
   S.coins-=f.cost;S.food=clamp(S.food+f.food,0,100);if(f.fun)S.fun=clamp(S.fun+f.fun,0,100);addXP(5);save();closeSheet();bumpCoins();
@@ -849,7 +849,7 @@ function startGame(){
   const el=document.createElement('div');el.className='game';
   el.innerHTML=`<div class="g-top"><span class="g-pill">${pictures.flakeic}<span id="g-score">0</span></span><span class="g-lives" aria-label="Snowflakes that landed">${'<i></i>'.repeat(G_LIVES)}</span><span class="g-pill"><small>BEST</small><span id="g-best">${S.best||0}</span></span><button class="g-quit" data-action="g-quit" aria-label="Stop the game">${ic('x')}</button></div>
   <div class="g-pet" data-mouth="open">${petHTML()}${FROST}</div>
-  <div class="g-intro"><div style="width:90px">${pictures.flakepic}</div><h3>Snowflake catch</h3><p>Tap the snowflakes before they land. Every one that lands makes Barys colder. If five land, he freezes!</p><div class="g-rules"><span>Endless</span><span>Gets faster</span><span>5 misses and out</span></div><button class="btn" data-action="g-start">Start</button></div>`;
+  <div class="g-intro"><div style="width:90px">${pictures.flakepic}</div><h3>Snowflake catch</h3><p>Catch snowflakes before they land. Five land and Barys freezes!</p><div class="g-rules"><span>Endless</span><span>Gets faster</span><span>5 misses and out</span></div><button class="btn" data-action="g-start">Start</button></div>`;
   $('#app').append(el);
   const body=el.querySelector('.pet-svg .body-all');if(body)body.setAttribute('filter','url(#gfreeze)');
   G={el,score:0,hits:0,raf:0,done:false,started:false};
@@ -918,7 +918,7 @@ function finishGame(reason){
   S.fun=clamp(S.fun+fun,0,100);addXP(5);save();renderKid();
   const canAgain=S.coins>=10;
   const d=document.createElement('div');d.className='g-end';
-  d.innerHTML=`<div class="g-card">${isBest&&G.score>0?'<span class="g-new">NEW BEST</span>':''}<h3>${reason==='frozen'?'Barys froze!':'Nice run!'}</h3><p>${reason==='frozen'?'Five snowflakes landed. Warm him up, or try again.':'You stopped the game.'} He still had fun: +${fun} fun.</p><div class="g-stats"><span><b>${G.score}</b>caught</span><span><b>${S.best||0}</b>best</span></div><button class="btn" data-action="g-end">${reason==='frozen'?'Warm Barys up':'Back to Barys'}</button><button class="btn soft" data-action="g-again" ${canAgain?'':'disabled'}>${canAgain?'Play again · 10 coins':'Play again: need 10 coins'}</button></div>`;
+  d.innerHTML=`<div class="g-card">${isBest&&G.score>0?'<span class="g-new">NEW BEST</span>':''}<h3>${reason==='frozen'?'Barys froze!':'Nice run!'}</h3><p>${reason==='frozen'?'Five snowflakes landed.':'Game stopped.'} +${fun} fun anyway.</p><div class="g-stats"><span><b>${G.score}</b>caught</span><span><b>${S.best||0}</b>best</span></div><button class="btn" data-action="g-end">${reason==='frozen'?'Warm Barys up':'Back to Barys'}</button><button class="btn soft" data-action="g-again" ${canAgain?'':'disabled'}>${canAgain?'Play again · 10 coins':'Play again: need 10 coins'}</button></div>`;
   G.el.append(d);
 }
 function endGame(silent){
@@ -978,7 +978,7 @@ document.addEventListener('click',e=>{
     case 'send':{const amt=+b.dataset.a;S.balance+=amt;S.parentBal-=amt;S.kidNotes.push('Mom sent you '+tg(amt)+'.');save();renderParent();renderKid();toast(tg(amt)+' sent to Aru','send');break;}
     case 'req-ok':resolveReq(+b.dataset.i,true);break;
     case 'req-no':resolveReq(+b.dataset.i,false);break;
-    case 'reset-ask':openSheet(head('Start the demo again?','Coins, pet, permissions and payments go back to the start on this device.')+`<button class="btn" data-action="reset">Reset demo</button><button class="btn soft" data-action="close">Cancel</button>`);break;
+    case 'reset-ask':openSheet(head('Start the demo again?','Everything goes back to the start on this device.')+`<button class="btn" data-action="reset">Reset demo</button><button class="btn soft" data-action="close">Cancel</button>`);break;
     case 'reset':S=seed();save();closeSheet();endGame(true);kview='pet';setMode('kid');toast('Fresh start. Say hi to Barys!','paw');break;
   }
 });
