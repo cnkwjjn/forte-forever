@@ -77,6 +77,53 @@
 .coach-count{font-size:9.5px}.coach-tip b{font-size:15px}.coach-tip p{font-size:12px}
 .coach-skip{font-size:11.5px}.coach-next{font-size:12px;padding:10px 14px}.coach-hint{font-size:11px}
 }
+
+/* ===== mobile readability pass (phones only) ===== */
+@media(max-width:700px){
+  /* small caps labels: at least 11px */
+  .referral-hero .mini-label,.bank-card small,.sheet-tag,.season,.time-pill,.inline-demo,.section-title .inline-demo,
+  .pref-sum small,.intro-hero small,.coach-count,.welcome-context,.notification-preview-head{font-size:11px!important;letter-spacing:1.2px}
+  .wallet-mini>span.available-dot{font-size:11.5px!important}
+  /* bottom navigation */
+  .bottom-nav>button{font-size:11px!important}
+  .bottom-nav .icon{width:24px;height:24px}
+  /* secondary text: 13px */
+  .page-heading p,.wallet-mini small,.hero-progress-label,.hero-progress-label span,.hero-progress-label b,
+  .task-copy p,.task-progress .progress-caption,.progress-caption span,.ready-text,.finish-card p,.habit-note p,.page-note,.sheet .page-note,
+  .section-title>span,.section-title>button,.mini-stat>span,.friend-row small,.friend-status,.friend-status.ready-status,.referral-hero p,
+  .invite-code small,.payment-merchant small,.amount-field>span,.payment-account small,.impact-note p,.home-pass p,.settings-note,
+  .setting-row small,.notification-row small,.notification-row p,.notification-preview p,.notification-preferences small,
+  .transaction small,.quick-actions>button,.bank-card-bottom span,.hero-reward,.hero-reward span,.welcome-banner small,
+  .how-step p,.rules-box,.about-list,.about-source,.reset-warning,.claimed-label,.detail-reward>span,.profile-header p,
+  .pref-opt small,.pref-sum span,.intro-err,.payment-success-row,.payment-success-row span{font-size:13px!important;line-height:1.5}
+  /* main text: 14 to 16px */
+  .task-copy h4,.friend-row b,.setting-row b,.notification-row b,.notification-preferences b,.transaction b,.welcome-banner b,
+  .payment-account b,.how-step b,.finish-card b,.mini-stat strong{font-size:15px!important}
+  .task-reward,.transaction>strong,.payment-success-row b,.payment-account>strong,.finish-card strong{font-size:14px!important}
+  .home-pass h3{font-size:19px!important}
+  .intro-sub,.sheet p.sheet-copy,.success-copy,.coach-tip p,.intro-hero p{font-size:14px!important;line-height:1.55}
+  .pref-opt b{font-size:15px!important}
+  /* buttons: 13 to 15px, comfortable tap targets */
+  .task-link,.task-link.tut{font-size:13px!important;min-height:36px}
+  .claim-button{font-size:13px!important;min-height:40px;padding:10px 14px!important}
+  .copy-button{font-size:13px!important;min-height:40px}
+  .segmented button{font-size:14px!important;min-height:42px!important}
+  .primary,.secondary,.home-pass .primary,.referral-hero .primary,.sheet .primary,.sheet .secondary,.intro-foot .primary{font-size:15px!important;min-height:50px!important}
+  .intro-foot .ghost,.intro-skip,.coach-skip,.coach-hint,.edit-prefs,.tiny-link{font-size:13.5px!important}
+  .coach-next{font-size:14px!important}
+  .full-row-button,.full-row-button span{font-size:14px!important}
+  .help-button{width:34px;height:34px;font-size:14px!important}
+  .toast{font-size:14px!important}
+  .step-circle{width:26px;height:26px;font-size:12px!important}
+  /* layout room for the bigger text */
+  .task-lower{padding-left:0!important;flex-wrap:wrap;gap:8px 12px}
+  .task-progress{flex:1 1 150px;min-width:0}
+  .task-main{gap:12px}
+}
+@media(max-width:360px){
+  .task-copy h4{font-size:14px!important}
+  .task-copy p,.progress-caption span{font-size:12.5px!important}
+}
 </style>
 </head>
 <body>
